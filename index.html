@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nuestro 2026</title>
+  <meta name="description" content="Nuestro año juntos.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Young+Serif&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bloqueado">
+
+<!-- Pantalla de bienvenida -->
+<div id="portada" role="dialog" aria-label="Pantalla de bienvenida">
+  <div class="corazones" id="corazones" aria-hidden="true"></div>
+  <div class="portada-centro">
+    <div class="latido" aria-hidden="true">❤</div>
+    <p class="portada-titulo">Nuestro 2026</p>
+    <!-- ✏️ Cambia este mensaje -->
+    <p class="portada-texto">Tengo algo preparado para ti</p>
+    <button id="btn-entrar" type="button">Entrar</button>
+  </div>
+</div>
+
+<header class="hero">
+  <p class="hero-sub">Tú + yo, desde el <span id="fecha-inicio">10 de enero de 2026</span></p>
+  <h1>Nuestro 2026</h1>
+  <!-- ✏️ Cambia TuNombre y SuNombre -->
+  <p class="hero-names"> Angelo &amp; Alina</p>
+
+  <div class="contador" aria-live="polite">
+    <div><strong id="c-meses">0</strong><span>meses</span></div>
+    <div><strong id="c-horas">0</strong><span>horas</span></div>
+    <div><strong id="c-min">0</strong><span>min</span></div>
+    <div><strong id="c-seg">0</strong><span>seg</span></div>
+  </div>
+  <p class="total">En total son <strong id="c-total">0</strong> días juntos</p>
+</header>
+
+<main>
+
+  <section id="carta">
+    <h2>Una carta para ti</h2>
+    <p class="intro">Toca el sobre para abrirla.</p>
+    <button class="sobre" id="sobre" type="button"><span class="sobre-icono" aria-hidden="true">💌</span><span>Abrir carta</span></button>
+
+    <div class="carta" id="carta-papel" hidden>
+      <!-- ✏️ Escribe tu carta: cambia los nombres y el texto de cada párrafo <p> -->
+      <p class="carta-para">Para Mi niña hermosa:</p>
+      <div id="carta-cuerpo">
+        <p>Hoy, mirando hacia atrás mientras se termina este 2026, me doy cuenta de que lo mejor de los últimos doce meses no fueron las fechas en el calendario, sino haberlos compartido contigo.</p>
+        <p>Los años pasan rápido, llenos de rutinas, prisas y días que a veces parecen iguales, pero tenerte a mi lado hace que todo tenga otro peso y otro sentido. Gracias por ser mi lugar seguro cuando las cosas se complican, mi mejor compañía en los planes improvisados y la persona con la que más disfruto reírme hasta que duela.</p>
+        <p>De este año me llevo nuestros momentos más simples: las charlas sin mirar el reloj, las salidas, las miradas cómplices y esa tranquilidad de saber que somos un equipo. Me encanta lo que hemos construido hasta hoy, cómo hemos ido creciendo juntos y la forma en que logras que lo cotidiano se sienta especial.</p>
+        <p>Brindo por este 2026 que se va y por todo lo que nos dejó, pero sobre todo, brindo por nosotros y por el 2027 que está por empezar. No sé exactamente qué traerán los próximos meses, pero tengo la certeza de que, mientras sea contigo, va a valer completamente la pena.</p>
+        <p>Gracias por caminar conmigo este año. Te amo.</p>
+      </div>
+      <p class="carta-firma">Con todo mi amor, Angelo</p>
+    </div>
+  </section>
+
+  <section id="fotos">
+    <h2>Nuestras fotos</h2>
+    <!-- ✏️ Guarda tus fotos en la carpeta fotos/ (junto a index.html) como foto1.png, foto2.png...
+         Para agregar más, copia una línea <figure>…</figure>, cambia el nombre del archivo y el ancho/alto -->
+    <div class="galeria">
+      <figure class="foto"><div class="visor"><img src="fotos/foto1.png" width="720" height="1280" alt="Foto 1" onerror="this.remove()"></div></figure>
+      <figure class="foto"><div class="visor"><img src="fotos/foto2.png" width="719" height="1600" alt="Foto 2" onerror="this.remove()"></div></figure>
+      <figure class="foto"><div class="visor"><img src="fotos/foto3.png" width="720" height="1600" alt="Foto 3" onerror="this.remove()"></div></figure>
+      <figure class="foto"><div class="visor"><img src="fotos/foto4.png" width="720" height="1600" alt="Foto 4" onerror="this.remove()"></div></figure>
+      <figure class="foto"><div class="visor"><img src="fotos/foto5.png" width="719" height="1600" alt="Foto 5" onerror="this.remove()"></div></figure>
+      <figure class="foto"><div class="visor"><img src="fotos/foto6.png" width="719" height="1600" alt="Foto 6" onerror="this.remove()"></div></figure>
+      <figure class="foto"><div class="visor"><img src="fotos/foto7.png" width="1599" height="1186" alt="Foto 7" onerror="this.remove()"></div></figure>
+      <figure class="foto"><div class="visor"><img src="fotos/foto8.png" width="720" height="1600" alt="Foto 8" onerror="this.remove()"></div></figure>
+      <figure class="foto"><div class="visor"><img src="fotos/foto9.png" width="720" height="1600" alt="Foto 9" onerror="this.remove()"></div></figure>
+      <figure class="foto"><div class="visor"><img src="fotos/foto10.png" width="720" height="1600" alt="Foto 10" onerror="this.remove()"></div></figure>
+    </div>
+  </section>
+
+  <section id="abre">
+    <h2>Ábrelo cuando…</h2>
+    <p class="intro">Toca cada tarjeta para leer el mensaje que dejé para ti.</p>
+    <!-- ✏️ Cambia el título (cara frente) y el mensaje (cara dorso) de cada tarjeta -->
+    <div class="abre-grid">
+      <button class="voltear" type="button" aria-pressed="false">
+        <span class="interior">
+          <span class="cara frente"><span class="emoji" aria-hidden="true">💭</span>Ábrelo cuando me extrañes</span>
+          <span class="cara dorso">Cierra los ojos y piensa en lo último que nos hizo reír. Estoy ahí contigo, aunque no se vea. Pronto nos abrazamos otra vez.</span>
+        </span>
+      </button>
+      <button class="voltear" type="button" aria-pressed="false">
+        <span class="interior">
+          <span class="cara frente"><span class="emoji" aria-hidden="true">🌧️</span>Ábrelo cuando estés triste</span>
+          <span class="cara dorso">Los días malos también pasan, y yo me quedo contigo en todos. Respira hondo: eres más fuerte de lo que crees y no estás sola.</span>
+        </span>
+      </button>
+      <button class="voltear" type="button" aria-pressed="false">
+        <span class="interior">
+          <span class="cara frente"><span class="emoji" aria-hidden="true">😂</span>Ábrelo cuando quieras reír</span>
+          <span class="cara dorso">Acuérdate de aquella vez que nos reímos hasta que dolió la panza. Escríbeme "ya sé" y seguro empezamos de nuevo.</span>
+        </span>
+      </button>
+      <button class="voltear" type="button" aria-pressed="false">
+        <span class="interior">
+          <span class="cara frente"><span class="emoji" aria-hidden="true">✨</span>Ábrelo cuando dudes de ti</span>
+          <span class="cara dorso">Eres mi niña hermosa por fuera y por dentro. Lo que ves como defecto, yo lo veo como lo que más quiero de ti.</span>
+        </span>
+      </button>
+    </div>
+  </section>
+
+  <section id="2027">
+    <h2>Lo que viene en 2027</h2>
+    <p class="intro">Toca para marcar lo que ya cumplieron.</p>
+    <ul class="metas">
+      <!-- ✏️ Cambia o agrega metas -->
+      <li><label><input type="checkbox"> Hacer un viaje juntos</label></li>
+      <li><label><input type="checkbox"> Aprender algo nuevo los dos</label></li>
+      <li><label><input type="checkbox"> Una cena especial cada mes</label></li>
+      <li><label><input type="checkbox"> Celebrar nuestro primer año</label></li>
+    </ul>
+  </section>
+
+</main>
+
+<footer>
+  <div class="latido" aria-hidden="true">❤</div>
+  <h2>Feliz 2026</h2>
+  <!-- ✏️ Cambia el mensaje final -->
+  <p>Hecho con cariño para ti. Y que vengan muchos más.</p>
+</footer>
+
+<!-- Reproductor de música (aparece al tocar "Entrar") -->
+<div class="musica" id="musica" hidden>
+  <div class="ecualizador" aria-hidden="true"><i></i><i></i><i></i></div>
+  <span class="musica-titulo" id="musica-titulo">♪</span>
+  <button id="m-play" type="button" aria-label="Pausar música">⏸</button>
+  <button id="m-sig" type="button" aria-label="Siguiente canción">⏭</button>
+  <input id="m-vol" type="range" min="0" max="1" step="0.05" value="0.6" aria-label="Volumen">
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
