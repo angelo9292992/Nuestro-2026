@@ -146,9 +146,59 @@ for (let n = 0; n < cantidad; n++) {
   capa.appendChild(el);
 }
 
-// Al tocar "Entrar": explosión de corazones y se abre la página
-$("btn-entrar").addEventListener("click", (e) => {
-  const caja = e.currentTarget.getBoundingClientRect();
+// Al mantener presionada la huella: explosión de corazones y se abre la página
+const TIEMPO_HUELLA = 1400; // ✏️ milisegundos que hay que mantener presionada la huella
+const btnHuella = $("btn-huella");
+const barra = $("huella-progreso");
+const ayuda = $("huella-ayuda");
+const LARGO = 289;
+let progreso = 0, ultimo = 0, presionando = false, desbloqueado = false, raf = 0;
+
+function pintar() { barra.style.strokeDashoffset = LARGO * (1 - progreso); }
+
+function paso(t) {
+  const dt = t - ultimo; ultimo = t;
+  progreso += (presionando ? dt : -dt * 2) / TIEMPO_HUELLA; // si sueltas, se vacía
+  progreso = Math.min(1, Math.max(0, progreso));
+  pintar();
+  if (progreso >= 1) return desbloquear();
+  if (presionando || progreso > 0) raf = requestAnimationFrame(paso);
+}
+function empezar() {
+  if (desbloqueado) return;
+  presionando = true;
+  btnHuella.classList.add("presionando");
+  ayuda.textContent = "Escaneando…";
+  cancelAnimationFrame(raf);
+  ultimo = performance.now();
+  raf = requestAnimationFrame(paso);
+}
+function soltar() {
+  if (desbloqueado || !presionando) return;
+  presionando = false;
+  btnHuella.classList.remove("presionando");
+  ayuda.textContent = "Mantén presionada la huella";
+}
+function desbloquear() {
+  desbloqueado = true;
+  presionando = false;
+  btnHuella.classList.remove("presionando");
+  btnHuella.classList.add("ok");
+  ayuda.textContent = "¡Desbloqueado! ❤";
+  if (navigator.vibrate) navigator.vibrate(60);
+  setTimeout(entrar, 450);
+}
+
+btnHuella.addEventListener("pointerdown", (e) => { e.preventDefault(); empezar(); });
+["pointerup", "pointerleave", "pointercancel"].forEach((ev) => btnHuella.addEventListener(ev, soltar));
+btnHuella.addEventListener("contextmenu", (e) => e.preventDefault());
+btnHuella.addEventListener("keydown", (e) => {
+  if ((e.key === " " || e.key === "Enter") && !e.repeat) { e.preventDefault(); empezar(); }
+});
+btnHuella.addEventListener("keyup", (e) => { if (e.key === " " || e.key === "Enter") soltar(); });
+
+function entrar() {
+  const caja = btnHuella.getBoundingClientRect();
   const x = caja.left + caja.width / 2;
   const y = caja.top + caja.height / 2;
 
@@ -166,12 +216,16 @@ $("btn-entrar").addEventListener("click", (e) => {
     setTimeout(() => el.remove(), 1200);
   }
 
-  iniciarMusica(); // la música empieza al tocar "Entrar"
+  iniciarMusica(); // la música empieza al desbloquear
+  // si el navegador bloquea el audio (no hubo un toque justo ahora), arranca en el siguiente toque
+  const reintentar = () => { if (audio.paused) audio.play().catch(() => {}); };
+  ["pointerup", "keydown", "click"].forEach((ev) => document.addEventListener(ev, reintentar, { once: true }));
+
   portada.classList.add("salir");
   document.body.classList.remove("bloqueado");
   window.scrollTo(0, 0);
   setTimeout(() => portada.remove(), 1000);
-});
+}
 
 // ===== Carta que se escribe sola =====
 const parrafos = [...document.querySelectorAll("#carta-cuerpo p")];

@@ -20,7 +20,22 @@
     <p class="portada-titulo">Nuestro 2026</p>
     <!-- ✏️ Cambia este mensaje -->
     <p class="portada-texto">Tengo algo preparado para ti</p>
-    <button id="btn-entrar" type="button">Entrar</button>
+    <!-- ✏️ Mantén presionada la huella para desbloquear -->
+    <button id="btn-huella" class="huella" type="button" aria-label="Mantén presionada la huella para entrar">
+      <svg viewBox="0 0 100 100" aria-hidden="true">
+        <circle class="huella-fondo" cx="50" cy="50" r="46"/>
+        <circle class="huella-progreso" id="huella-progreso" cx="50" cy="50" r="46"/>
+        <g class="huella-dibujo" transform="translate(18 18)">
+          <path d="M12 30A20 20 0 0 1 52 30"/><path d="M18 34A14 14 0 0 1 46 34"/><path d="M24 38A8 8 0 0 1 40 38"/>
+          <path d="M12 30v10c0 8 3 14 8 18"/><path d="M18 34v8c0 6 2 10 5 13"/><path d="M24 38v6c0 4 1 7 3 10"/>
+          <path d="M32 32v24"/>
+          <path d="M40 38v8c0 6-1 10-3 14"/><path d="M46 34v10c0 6-2 10-4 14"/><path d="M52 30v12c0 7-2 12-5 16"/>
+          <path d="M6 34C7 20 18 8 32 8s25 12 26 26"/>
+        </g>
+      </svg>
+      <span class="escaner" aria-hidden="true"></span>
+    </button>
+    <p class="huella-ayuda" id="huella-ayuda" aria-live="polite">Mantén presionada la huella</p>
   </div>
 </div>
 

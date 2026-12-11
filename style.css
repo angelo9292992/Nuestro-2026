@@ -359,3 +359,41 @@ footer .latido { font-size: clamp(3rem, 14vw, 5rem); }
 .ecualizador i:nth-child(3) { animation-delay: .5s !important; }
 @keyframes barra { 0%, 100% { height: 25%; } 50% { height: 100%; } }
 @media (min-width: 720px) { #m-vol { display: block; } .musica-titulo { max-width: 12rem; } }
+
+/* ===== Huella para desbloquear ===== */
+.huella {
+  position: relative; display: block; margin: 0 auto; padding: 0;
+  width: 8.5rem; height: 8.5rem; border-radius: 50%;
+  background: #ffffff0f; color: var(--rosa);
+  box-shadow: 0 0 0 0 #f4a9c088;
+  touch-action: none; user-select: none; -webkit-user-select: none;
+  -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent;
+  animation: aparecer 1.2s ease both 1.2s, pulso 2s ease-in-out infinite 2.4s;
+  transition: transform .2s, background .3s;
+}
+.huella:hover { background: #ffffff1c; }
+.huella svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.huella-fondo { fill: none; stroke: #ffffff26; stroke-width: 2.5; }
+.huella-progreso {
+  fill: none; stroke: var(--durazno); stroke-width: 3.5; stroke-linecap: round;
+  stroke-dasharray: 289; stroke-dashoffset: 289;
+  transform: rotate(-90deg); transform-origin: 50% 50%;
+  filter: drop-shadow(0 0 6px #ffd3a8aa);
+}
+.huella-dibujo { fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; opacity: .75; transition: opacity .3s, stroke .3s; }
+.huella.presionando { transform: scale(.95); }
+.huella.presionando .huella-dibujo { opacity: 1; stroke: var(--durazno); }
+.huella.ok .huella-dibujo { stroke: #fff; opacity: 1; filter: drop-shadow(0 0 10px var(--rosa)); }
+.huella.ok { background: #f4a9c040; }
+
+/* línea de escaneo */
+.escaner {
+  position: absolute; left: 18%; right: 18%; top: 20%; height: 3px; border-radius: 3px;
+  background: linear-gradient(90deg, transparent, var(--durazno), transparent);
+  box-shadow: 0 0 12px var(--durazno);
+  opacity: 0; pointer-events: none;
+}
+.huella.presionando .escaner { opacity: 1; animation: escanear .9s ease-in-out infinite alternate; }
+@keyframes escanear { from { top: 20%; } to { top: 78%; } }
+
+.huella-ayuda { margin-top: 1.4rem; color: var(--durazno); animation: aparecer 1.2s ease both 1.6s; min-height: 1.6em; }
