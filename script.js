@@ -261,6 +261,7 @@ const pantallas = [
 let actual = 0;
 
 function ir(n) {
+  document.querySelectorAll(".clip video").forEach((v) => v.pause()); // al cambiar de pantalla se pausan los videos
   pantallas[actual].classList.remove("activa");
   actual = n;
   pantallas[actual].classList.add("activa");
@@ -352,3 +353,22 @@ if (!("PointerEvent" in window)) {
     if (Date.now() - ultimoToque > 800) mostrarEfectoToque(e.clientX, e.clientY);
   });
 }
+
+// ===== Videos: la música se pausa mientras se ve un video =====
+const clips = [...document.querySelectorAll(".clip video")];
+let musicaPausadaPorVideo = false;
+
+clips.forEach((v) => {
+  v.addEventListener("play", () => {
+    clips.forEach((otro) => { if (otro !== v) otro.pause(); }); // solo uno a la vez
+    if (!audio.paused) { audio.pause(); musicaPausadaPorVideo = true; }
+  });
+  const reanudar = () => {
+    if (musicaPausadaPorVideo && clips.every((o) => o.paused)) {
+      musicaPausadaPorVideo = false;
+      audio.play().catch(() => {});
+    }
+  };
+  v.addEventListener("pause", reanudar);
+  v.addEventListener("ended", reanudar);
+});

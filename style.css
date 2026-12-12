@@ -428,3 +428,23 @@ footer .latido { font-size: clamp(3rem, 14vw, 5rem); }
   from { transform: translate(-50%, -50%) scale(.4); opacity: 1; }
   to   { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.1); opacity: 0; }
 }
+
+/* ===== Videos ===== */
+.videos-grid { columns: 2; column-gap: 1.1rem; padding: 1.2rem .5rem 0; }
+.clip {
+  position: relative; margin: 0 0 1.5rem; break-inside: avoid; -webkit-column-break-inside: avoid;
+  background: #fff; padding: .55rem; border-radius: 12px;
+  box-shadow: 0 10px 24px #1d1a3a26, 0 2px 4px #1d1a3a1a;
+}
+.clip video {
+  display: block; width: 100%; height: auto; border-radius: 8px;
+  background: linear-gradient(135deg, #f4a9c066, #ffd3a866);
+}
+#videos.activa .clip { animation: entrar .6s ease both; }
+#videos.activa .clip:nth-child(2) { animation-delay: .08s; }
+#videos.activa .clip:nth-child(3) { animation-delay: .16s; }
+#videos.activa .clip:nth-child(4) { animation-delay: .24s; }
+@media (min-width: 720px) {
+  .videos-grid { columns: 3; column-gap: 1.6rem; }
+  .clip { padding: .7rem; }
+}
