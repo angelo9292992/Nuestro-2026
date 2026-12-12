@@ -60,6 +60,12 @@ const canciones = [
   { archivo: "te-volvi.mp3", titulo: "Te volví" },
   { archivo: "demorado.mp3", titulo: "Demorado" },
   { archivo: "enigmatica.mp3", titulo: "Enigmática · Maldito Antisocial" },
+  { archivo: "piel-canela.mp3", titulo: "Piel canela · Cuco" },
+  { archivo: "mai.mp3", titulo: "M A I · Milo J" },
+  { archivo: "chachacha.mp3", titulo: "Chachachá · Jósean Log" },
+  { archivo: "reina-pepiada.mp3", titulo: "Reina Pepiada · Álvaro Díaz" },
+  { archivo: "perdido-en-el-abismo.mp3", titulo: "Perdido en el abismo de tus ojos · Usted Solitario" },
+  { archivo: "te-estoy-correteando.mp3", titulo: "Te estoy correteando · LATIN MAFIA" },
 ];
 
 const audio = new Audio();
@@ -292,3 +298,57 @@ pantallas.forEach((p, i) => {
   p.appendChild(nav);
 });
 pantallas[0].classList.add("activa");
+
+// ===== Efecto al tocar / hacer clic (PC y celular) =====
+const EFECTO_TOQUE = ["❤", "💗", "💖", "✨", "🌸"]; // ✏️ emojis que salen al tocar
+const CHISPAS = 6;                                   // ✏️ cuántos salen en cada toque
+const sinMovimiento = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+function mostrarEfectoToque(x, y) {
+  if (sinMovimiento.matches) {
+    const el = document.createElement("span");
+    el.className = "toque-reducido";
+    el.textContent = "❤";
+    el.style.left = x + "px";
+    el.style.top = y + "px";
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 500);
+    return;
+  }
+
+  const onda = document.createElement("span");
+  onda.className = "toque-onda";
+  onda.style.left = x + "px";
+  onda.style.top = y + "px";
+  document.body.appendChild(onda);
+  setTimeout(() => onda.remove(), 700);
+
+  for (let n = 0; n < CHISPAS; n++) {
+    const el = document.createElement("span");
+    el.className = "toque-chispa";
+    el.textContent = EFECTO_TOQUE[Math.floor(Math.random() * EFECTO_TOQUE.length)];
+    const ang = azar(0, Math.PI * 2), dist = azar(30, 80);
+    el.style.left = x + "px";
+    el.style.top = y + "px";
+    el.style.setProperty("--s", azar(.8, 1.4) + "rem");
+    el.style.setProperty("--dx", Math.cos(ang) * dist + "px");
+    el.style.setProperty("--dy", Math.sin(ang) * dist - 20 + "px");
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 900);
+  }
+}
+
+document.addEventListener("pointerdown", (e) => mostrarEfectoToque(e.clientX, e.clientY));
+
+if (!("PointerEvent" in window)) {
+  let ultimoToque = 0;
+  document.addEventListener("touchstart", (e) => {
+    const toque = e.changedTouches[0];
+    if (!toque) return;
+    ultimoToque = Date.now();
+    mostrarEfectoToque(toque.clientX, toque.clientY);
+  }, { passive: true });
+  document.addEventListener("mousedown", (e) => {
+    if (Date.now() - ultimoToque > 800) mostrarEfectoToque(e.clientX, e.clientY);
+  });
+}
